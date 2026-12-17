@@ -4,9 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="CodeForge — interactive coding lessons, instant feedback, and guided project roadmaps from zero to production." />
-<link rel="icon" href="data:," />
-<title>CodeForge</title>
+<meta name="description" content="CodeForge: learn coding by building real projects. Interactive lessons, instant feedback, and guided roadmaps from your first line of code to production. Free to start, no account needed to explore." />
+<meta name="theme-color" content="#0A0A0F" />
+<link rel="canonical" href="https://test-three-woad-19.vercel.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CodeForge" />
+<meta property="og:title" content="CodeForge: Master Coding by Building Real-World Systems" />
+<meta property="og:description" content="Interactive lessons, instant code feedback, and guided project roadmaps designed to take you from zero to production." />
+<meta property="og:url" content="https://test-three-woad-19.vercel.app/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="CodeForge: Master Coding by Building Real-World Systems" />
+<meta name="twitter:description" content="Interactive lessons, instant code feedback, and guided project roadmaps designed to take you from zero to production." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366F1'/%3E%3Cstop offset='1' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0F'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>CodeForge: Learn Coding by Building Real-World Systems</title>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +39,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
 button{font-family:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.025em;font-weight:800}
@@ -253,7 +264,9 @@ section.block{padding:104px 0}
 .mini-ide{background:#0B0B12;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:auto}
 .mini-ide-bar{display:flex;gap:2px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;color:var(--faint)}
 .mini-ide-bar span{padding:4px 10px;border-radius:6px}
-.mini-ide-bar span.on{background:rgba(255,255,255,.07);color:var(--text)}
+.mini-ide-bar button{background:none;border:0;color:var(--faint);font:inherit;padding:10px 12px;border-radius:8px;min-height:44px}
+.mini-ide-bar button:hover{color:var(--text)}
+.mini-ide-bar button[aria-selected="true"]{background:rgba(255,255,255,.07);color:var(--text)}
 .mini-ide pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#D6D6E4;white-space:pre-wrap;word-break:break-word}
 .bento-foot{margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .mentor-q{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -387,7 +400,7 @@ footer{border-top:1px solid var(--border);background:#08080D;padding:72px 0 34px
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:48px}
 .footer-brand p{color:var(--muted);font-size:14.5px;margin:18px 0 22px;max-width:300px}
 .footer-status{display:inline-flex;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--border);padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.03)}
-footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+footer h3{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
 .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .footer-links a,.footer-links button{color:var(--muted);font-size:14.5px;font-weight:600;background:none;border:0;padding:6px 0;text-align:left;display:inline-flex;align-items:center;min-height:34px;transition:color .15s}
 .footer-links a:hover,.footer-links button:hover{color:#fff}
@@ -464,6 +477,37 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   font-size:14px;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.55);transition:all .35s cubic-bezier(.22,.8,.3,1);max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast .icon{color:var(--green)}
+/* ---------- accessibility / real-data states ---------- */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:400;background:var(--indigo);color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;transition:top .18s}
+.skip-link:focus{top:12px;color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cm-status{font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 16px;min-height:20px}
+.cm-status.error{color:var(--red)}
+.lesson-complete-btn{margin-top:16px;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.1);color:#6EE7B7;font-size:13.5px;font-weight:800;padding:11px 18px;border-radius:10px;transition:all .16s}
+.lesson-complete-btn:hover{background:rgba(52,211,153,.2)}
+.lesson-complete-btn[aria-pressed="true"]{background:rgba(52,211,153,.22);color:#A7F3D0}
+.lesson-complete-btn:disabled{opacity:.55;cursor:wait}
+.cert-code-input{flex:1;min-width:150px;background:rgba(0,0,0,.3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--mono);font-size:12px;padding:10px 12px;text-transform:uppercase}
+.cert-code-input::placeholder{text-transform:none;color:var(--faint)}
+.cert-code-input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.2)}
+.cert-result{font-size:13px;font-weight:600;color:var(--muted);margin-top:12px;min-height:19px}
+.cert-result.ok{color:#6EE7B7}
+.cert-result.error{color:var(--red)}
+.join-btn:disabled,.verify-btn:disabled{opacity:.6;cursor:wait}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+@media (max-width:420px){
+  .container{width:calc(100% - 28px)}
+  .hero h1{font-size:33px}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .filter-btn{flex:1 1 42%}
+  .news-form{flex-direction:column}
+  .news-form .btn{width:100%}
+  .cert-visual .c-id{flex-direction:column;align-items:stretch}
+  .verify-btn{width:100%}
+  .modal{padding:26px 18px}
+  .course-modal-head,.course-modal-body{padding-left:18px;padding-right:18px}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
@@ -535,6 +579,7 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- SVG icon set -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -570,7 +615,7 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1.1 6.1L12 17l-5.5 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
 </svg>
 
-<header class="navbar">
+<header class="navbar" id="top">
   <div class="container nav-inner">
     <a class="logo" href="#top" aria-label="CodeForge home">
       <span class="logo-mark"><svg class="icon"><use href="#i-code"/></svg></span>
@@ -585,10 +630,10 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
     <div class="nav-actions">
       <button class="signin-btn" id="signInBtn" type="button">Sign In</button>
       <a class="btn btn-primary btn-sm" href="#playground">Start Learning Free</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="icon"><use href="#i-menu"/></svg></button>
     </div>
   </div>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
     <a href="#courses">Courses <svg class="icon sm"><use href="#i-arrow"/></svg></a>
     <a href="#roadmaps">Roadmaps <svg class="icon sm"><use href="#i-arrow"/></svg></a>
     <a href="#playground">Playground <svg class="icon sm"><use href="#i-arrow"/></svg></a>
@@ -598,10 +643,10 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   </nav>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
 
   <!-- ============ HERO ============ -->
-  <section class="hero">
+  <section class="hero" aria-label="Introduction">
     <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="glow glow-a" aria-hidden="true"></div>
     <div class="glow glow-b" aria-hidden="true"></div>
@@ -612,7 +657,7 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
           <svg class="icon"><use href="#i-arrow"/></svg>
         </button>
         <h1 class="rise rise-2">Master Coding by Building <span class="grad">Real-World Systems.</span></h1>
-        <p class="hero-sub rise rise-3">Interactive lessons, instant code feedback, and guided project roadmaps designed to take you from zero to production.</p>
+        <p class="hero-sub rise rise-3">Interactive lessons, instant code feedback, and guided project roadmaps designed to take you from zero to production. Explore everything as a guest, create a free account only when you want to save your progress.</p>
         <div class="hero-ctas rise rise-4">
           <a class="btn btn-primary" href="#playground"><svg class="icon sm"><use href="#i-zap"/></svg> Start Coding Free</a>
           <a class="btn btn-ghost" href="#roadmaps">Explore Roadmaps <svg class="icon sm"><use href="#i-arrow"/></svg></a>
@@ -642,7 +687,7 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
         <div class="editor">
           <div class="editor-bar">
             <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="editor-file" id="editorFile">rate-limiter.js — CodeForge IDE</span>
+            <span class="editor-file" id="editorFile">rate-limiter.js - CodeForge IDE</span>
             <span class="spacer"></span>
             <button class="run-btn" id="runBtn" type="button"><svg class="icon"><use href="#i-play"/></svg> Run Code</button>
           </div>
@@ -685,11 +730,11 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   </div>
 
   <!-- ============ COURSES ============ -->
-  <section class="block" id="courses">
+  <section class="block" id="courses" aria-labelledby="courses-title">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Learning Tracks</span>
-        <h2>Pick a track. Ship something real every week.</h2>
+        <h2 id="courses-title">Pick a track. Ship something real every week.</h2>
         <p>No 40-hour video marathons. Every track is a sequence of short interactive lessons that end in a deployed project you can show an employer.</p>
       </div>
       <div class="filter-row">
@@ -707,12 +752,12 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   </section>
 
   <!-- ============ ROADMAP ============ -->
-  <section class="block roadmap-section" id="roadmaps">
+  <section class="block roadmap-section" id="roadmaps" aria-labelledby="roadmaps-title">
     <div class="glow glow-c" aria-hidden="true"></div>
     <div class="container" style="position:relative">
       <div class="section-head center reveal">
         <span class="eyebrow">Career Roadmap</span>
-        <h2>Zero to production, in five forges</h2>
+        <h2 id="roadmaps-title">Zero to production, in five forges</h2>
         <p>Click any milestone to see exactly what you'll learn, how long it takes, and the project you'll build to prove it.</p>
       </div>
       <div class="roadmap-track reveal">
@@ -724,20 +769,25 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   </section>
 
   <!-- ============ BENTO ============ -->
-  <section class="block" id="why">
+  <section class="block" id="why" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Why CodeForge</span>
-        <h2>Everything you need is already in the tab</h2>
-        <p>Editor, runtime, tests, mentor, and community — one workspace, zero setup. Open a lesson and you're writing production-style code in under ten seconds.</p>
+        <h2 id="why-title">Everything you need is already in the tab</h2>
+        <p>Editor, runtime, tests, mentor, and community, one workspace, zero setup. Open a lesson and you're writing production-style code in under ten seconds.</p>
       </div>
       <div class="bento">
         <article class="bento-card b-ide reveal">
           <h3><span class="card-icon" style="--accent:#6366F1"><svg class="icon"><use href="#i-terminal"/></svg></span>In-Browser IDE</h3>
-          <p>A real editor with autocomplete, linting, a terminal, and a test runner — not a text box. Your code executes in an isolated sandbox with feedback in milliseconds.</p>
-          <div class="mini-ide" aria-hidden="true">
-            <div class="mini-ide-bar"><span class="on">auth.ts</span><span>auth.test.ts</span><span>package.json</span><span style="margin-left:auto;color:#34D399">● 14 passing</span></div>
-            <pre id="miniIdeCode"></pre>
+          <p>A real editor with autocomplete, linting, a terminal, and a test runner, not a text box. Your code executes in an isolated sandbox with feedback in milliseconds.</p>
+          <div class="mini-ide">
+            <div class="mini-ide-bar" role="tablist" aria-label="Example project files">
+              <button type="button" role="tab" id="mini-tab-auth" data-mini-file="auth" aria-selected="true" aria-controls="miniIdeCode">auth.ts</button>
+              <button type="button" role="tab" id="mini-tab-test" data-mini-file="test" aria-selected="false" aria-controls="miniIdeCode">auth.test.ts</button>
+              <button type="button" role="tab" id="mini-tab-pkg" data-mini-file="pkg" aria-selected="false" aria-controls="miniIdeCode">package.json</button>
+              <span style="margin-left:auto;color:#34D399" aria-label="14 tests passing">● 14 passing</span>
+            </div>
+            <pre id="miniIdeCode" role="tabpanel" aria-labelledby="mini-tab-auth" aria-label="Code in auth.ts" tabindex="0"></pre>
           </div>
           <div class="bento-foot">
             <a class="btn btn-ghost btn-sm" href="#playground">Try the playground <svg class="icon sm"><use href="#i-arrow"/></svg></a>
@@ -747,7 +797,7 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
 
         <article class="bento-card b-ai reveal reveal-d1">
           <h3><span class="card-icon" style="--accent:#06B6D4"><svg class="icon"><use href="#i-spark"/></svg></span>AI Code Mentor</h3>
-          <p>Stuck at 1 a.m.? The mentor reads your actual code and nudges you to the fix — hints first, answers only when you ask.</p>
+          <p>Stuck at 1 a.m.? The mentor reads your actual code and nudges you to the fix, hints first, answers only when you ask.</p>
           <div class="mentor-q" id="mentorChips" role="group" aria-label="Ask the mentor">
             <button class="chip-btn" type="button" data-q="0" aria-pressed="true">Why is my loop infinite?</button>
             <button class="chip-btn" type="button" data-q="1" aria-pressed="false">Explain closures</button>
@@ -758,18 +808,23 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
 
         <article class="bento-card b-third reveal">
           <h3><span class="card-icon" style="--accent:#8B5CF6"><svg class="icon"><use href="#i-rocket"/></svg></span>Real Production Projects</h3>
-          <p>Portfolio pieces with users, databases, and deploys — reviewed like pull requests.</p>
+          <p>Portfolio pieces with users, databases, and deploys, reviewed like pull requests.</p>
           <div id="projectList"></div>
         </article>
 
         <article class="bento-card b-third reveal reveal-d1">
           <h3><span class="card-icon" style="--accent:#FBBF24"><svg class="icon"><use href="#i-award"/></svg></span>Verified Certificates</h3>
-          <p>Every certificate is tied to the code you shipped, so employers can verify the work — not just the badge.</p>
+          <p>Every certificate is tied to the code you shipped, so employers can verify the work, not just the badge.</p>
           <div class="cert-visual">
             <div class="c-top"><span>CODEFORGE · CERTIFICATE</span><svg class="icon"><use href="#i-award"/></svg></div>
             <strong>Full-Stack Product Studio</strong>
-            <small>Issued on completion of 14 projects &amp; a capstone review</small>
-            <div class="c-id"><span>ID&nbsp; CF-2026-8F41A</span><button class="verify-btn" id="verifyBtn" type="button">Verify credential</button></div>
+            <small>Claim yours from any track once you have completed lessons in it, then anyone can verify the code here.</small>
+            <div class="c-id">
+              <label class="sr-only" for="certCode">Certificate code</label>
+              <input class="cert-code-input" id="certCode" type="text" placeholder="Enter certificate code, e.g. CF-2026-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-describedby="certResult">
+              <button class="verify-btn" id="verifyBtn" type="button">Verify credential</button>
+            </div>
+            <p class="cert-result" id="certResult" aria-live="polite"></p>
           </div>
         </article>
 
@@ -783,13 +838,13 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   </section>
 
   <!-- ============ PLAYGROUND ============ -->
-  <section class="block playground-section" id="playground">
+  <section class="block playground-section" id="playground" aria-labelledby="playground-title">
     <div class="glow glow-d" aria-hidden="true"></div>
     <div class="container" style="position:relative">
       <div class="section-head reveal">
         <span class="eyebrow">Live Playground</span>
-        <h2>Edit the code. Watch it run.</h2>
-        <p>This is the real thing — pick a preset, change anything on the left, and the component on the right updates as you type. The buttons in the preview work, too.</p>
+        <h2 id="playground-title">Edit the code. Watch it run.</h2>
+        <p>This is the real thing, pick a preset, change anything on the left, and the component on the right updates as you type. The buttons in the preview work, too.</p>
       </div>
       <div class="pg-shell reveal">
         <div class="pg-bar">
@@ -819,11 +874,11 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
   </section>
 
   <!-- ============ PRICING ============ -->
-  <section class="block" id="pricing">
+  <section class="block" id="pricing" aria-labelledby="pricing-title">
     <div class="container">
       <div class="section-head center reveal">
         <span class="eyebrow">Pricing</span>
-        <h2>Start free. Upgrade when it clicks.</h2>
+        <h2 id="pricing-title">Start free. Upgrade when it clicks.</h2>
         <p>Every plan includes the in-browser IDE and instant feedback. No credit card to begin, cancel anytime.</p>
       </div>
       <div class="billing-row">
@@ -832,21 +887,21 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
         <button class="opt" id="optYearly" type="button">Yearly<span class="save-tag">SAVE 20%</span></button>
       </div>
       <div class="pricing-grid" id="pricingGrid"></div>
-      <p class="pricing-foot reveal"><svg class="icon"><use href="#i-shield"/></svg>14-day money-back guarantee on Pro and Teams · Prices in USD · Students get Pro at half price</p>
+      <p class="pricing-foot reveal"><svg class="icon"><use href="#i-shield"/></svg>Prices in USD · Choosing a plan saves it to your account, payment checkout is not connected yet, so no payment is taken.</p>
     </div>
   </section>
 
   <!-- ============ TESTIMONIALS ============ -->
-  <section class="block" id="stories" style="padding-top:8px">
+  <section class="block" id="stories" style="padding-top:8px" aria-labelledby="stories-title">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Learner Stories</span>
-        <h2>People who forged a new career</h2>
+        <h2 id="stories-title">People who forged a new career</h2>
       </div>
       <div class="testi-grid">
         <article class="testi reveal">
           <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-          <blockquote>“I'd bounced off three courses before CodeForge. The difference is you never just watch — every lesson ends with failing tests you have to make pass. Seven months later I signed my first frontend offer.”</blockquote>
+          <blockquote>“I'd bounced off three courses before CodeForge. The difference is you never just watch, every lesson ends with failing tests you have to make pass. Seven months later I signed my first frontend offer.”</blockquote>
           <div class="testi-who">
             <span class="avatar" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">AK</span>
             <div><strong>Amara Khan</strong><small>Frontend Developer · ex-teacher</small></div>
@@ -855,7 +910,7 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
         </article>
         <article class="testi reveal reveal-d1">
           <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-          <blockquote>“The Node &amp; System Design track had me build a rate limiter, a job queue, and a cache — then my interview loop asked about all three. The capstone review alone was worth the subscription.”</blockquote>
+          <blockquote>“The Node &amp; System Design track had me build a rate limiter, a job queue, and a cache, then my interview loop asked about all three. The capstone review alone was worth the subscription.”</blockquote>
           <div class="testi-who">
             <span class="avatar" style="background:linear-gradient(135deg,#06B6D4,#0EA5E9)">MR</span>
             <div><strong>Marcus Reed</strong><small>Backend Engineer · fintech</small></div>
@@ -899,11 +954,11 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="#top"><span class="logo-mark"><svg class="icon"><use href="#i-code"/></svg></span><span>Code<em>Forge</em></span></a>
-        <p>The interactive platform where developers are forged — lesson by lesson, project by project, deploy by deploy.</p>
-        <span class="footer-status"><span class="status-dot"></span>All sandboxes operational</span>
+        <p>The interactive platform where developers are forged, lesson by lesson, project by project, deploy by deploy.</p>
+        <span class="footer-status"><span class="status-dot"></span><span id="apiStatus">Checking connection…</span></span>
       </div>
       <nav aria-label="Learn">
-        <h4>Learn</h4>
+        <h3>Learn</h3>
         <ul class="footer-links">
           <li><a href="#courses">All courses</a></li>
           <li><a href="#roadmaps">Career roadmap</a></li>
@@ -912,7 +967,7 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
         </ul>
       </nav>
       <nav aria-label="Company">
-        <h4>Platform</h4>
+        <h3>Platform</h3>
         <ul class="footer-links">
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#stories">Learner stories</a></li>
@@ -921,14 +976,14 @@ footer h4{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
         </ul>
       </nav>
       <div class="newsletter">
-        <h4>The Weekly Commit</h4>
+        <h3>The Weekly Commit</h3>
         <p>One practical coding lesson and one project idea, every Tuesday. Read by 84,000 developers.</p>
         <div id="newsSlot">
           <form class="news-form" id="newsForm" novalidate>
-            <input type="email" id="newsEmail" placeholder="you@company.com" aria-label="Email address for newsletter" autocomplete="email">
+            <label class="sr-only" for="newsEmail">Email address for newsletter</label><input type="email" id="newsEmail" placeholder="you@company.com" autocomplete="email" aria-describedby="newsMsg">
             <button class="btn btn-primary btn-sm" type="submit" style="padding:12px 18px">Subscribe</button>
           </form>
-          <p class="news-msg" id="newsMsg" aria-live="polite">No spam. Unsubscribe in one click.</p>
+          <p class="news-msg" id="newsMsg" aria-live="polite">One email a week. We only store your email to send it.</p>
         </div>
       </div>
     </div>
@@ -975,11 +1030,125 @@ function toast(msg){
   toastTimer=setTimeout(function(){t.classList.remove("show")},3200);
 }
 
+/* ---------------- real API + account state ----------------
+   Everything below talks to the Vercel serverless API in /api, backed by
+   Postgres. Guests can browse and preview everything; an account is only
+   needed to save progress, join rooms, claim certificates, or pick a plan.
+   If the API/database is unavailable we say so honestly, never fake it. */
+var user=null;
+var myProgress={}, myEnrollments={}, myRooms={};
+var pendingPlan="", pendingCourse="", pendingRoom="";
+var currentFilter="all";
+var apiState="unknown"; /* unknown | ready | unconfigured | unavailable */
+function api(path,options){
+  options=options||{};
+  var init={method:options.method||"GET",headers:{},credentials:"same-origin"};
+  if(options.body!==undefined){
+    init.headers["Content-Type"]="application/json";
+    init.body=JSON.stringify(options.body);
+  }
+  return fetch(path,init).then(function(r){
+    return r.text().then(function(t){
+      var data=null;
+      try{data=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok){
+        var err=new Error((data&&data.error)||("Request failed ("+r.status+"). Please try again."));
+        err.status=r.status; err.data=data;
+        throw err;
+      }
+      return data;
+    });
+  },function(){
+    var err=new Error("Could not reach the CodeForge server. Check your connection and try again, nothing was saved.");
+    err.status=0;
+    throw err;
+  });
+}
+function apiErrorMessage(err){
+  if(err&&err.status===503)return "Saving is not switched on yet (the database still needs connecting), so nothing was saved. You can keep exploring as a guest.";
+  return (err&&err.message)||"Something went wrong. Please try again.";
+}
+function progressKey(trackId,lessonId){return trackId+":"+lessonId}
+function applyProgressData(data){
+  myProgress={}; myEnrollments={};
+  ((data&&data.progress)||[]).forEach(function(p){myProgress[progressKey(p.trackId,p.lessonId)]=true});
+  ((data&&data.enrollments)||[]).forEach(function(t){myEnrollments[t]=true});
+}
+function updateAuthUI(){
+  var btn=$("#signInBtn");
+  if(user){
+    var label=user.name?user.name.split(/\s+/)[0]:user.email.split("@")[0];
+    btn.innerHTML='<span class="avatar" aria-hidden="true">'+esc(initials(user.name,user.email))+"</span>"+esc(label);
+    btn.setAttribute("aria-label","Your account, signed in as "+(user.name||user.email));
+    $("#mmSignIn").textContent="Your account ("+label+")";
+    $("#footSignIn").textContent="Your account";
+  }else{
+    btn.textContent="Sign In";
+    btn.removeAttribute("aria-label");
+    $("#mmSignIn").innerHTML='Sign In <svg class="icon sm" aria-hidden="true"><use href="#i-arrow"/></svg>';
+    $("#footSignIn").textContent="Sign in";
+  }
+}
+function updateRoomUI(){
+  $$(".join-btn").forEach(function(b){
+    var joined=!!myRooms[b.dataset.room];
+    b.classList.toggle("joined",joined);
+    b.textContent=joined?"Joined ✓":"Join";
+    b.setAttribute("aria-pressed",String(joined));
+    b.setAttribute("aria-label",(joined?"Leave":"Join")+" the #"+b.dataset.room+" community room");
+  });
+}
+function updateFooterStatus(){
+  var el=$("#apiStatus"); if(!el)return;
+  el.textContent=apiState==="ready"?"Connected, accounts and progress are saving for real":
+    apiState==="unconfigured"?"Browsing as guest, saving is not switched on yet":
+    apiState==="unavailable"?"Connection problem, browsing still works, saving may not":
+    "Checking connection…";
+}
+function refreshUserData(){
+  if(!user)return Promise.resolve();
+  return Promise.all([
+    api("/api/progress").then(applyProgressData),
+    api("/api/community").then(function(data){
+      myRooms={};
+      (data.rooms||[]).forEach(function(r){myRooms[r]=true});
+    })
+  ]).then(function(){
+    updateRoomUI();
+    renderCourses(currentFilter);
+    renderPricing(false);
+  }).catch(function(err){toast(apiErrorMessage(err))});
+}
+function refreshSession(){
+  return api("/api/auth/me").then(function(data){
+    user=data.user||null;
+    apiState="ready";
+    updateAuthUI(); updateFooterStatus();
+    return refreshUserData();
+  }).catch(function(err){
+    user=null;
+    apiState=(err&&err.status===503)?"unconfigured":"unavailable";
+    updateAuthUI(); updateFooterStatus();
+  });
+}
+function choosePlan(planId,btn){
+  if(btn){btn.disabled=true;btn.textContent="Saving…"}
+  return api("/api/plan",{method:"POST",body:{plan:planId}}).then(function(data){
+    user=data.user||user;
+    updateAuthUI(); renderPricing(false);
+    toast(data.message||"Plan saved to your account.");
+  }).catch(function(err){
+    toast(apiErrorMessage(err));
+    renderPricing(false);
+  });
+}
+
 /* ---------------- mobile menu ---------------- */
 var menuBtn=$("#menuBtn"), mobileMenu=$("#mobileMenu");
-function closeMenu(){mobileMenu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.setAttribute("aria-label","Open menu")}
+function closeMenu(){mobileMenu.classList.remove("open");mobileMenu.hidden=true;menuBtn.setAttribute("aria-expanded","false");menuBtn.setAttribute("aria-label","Open menu")}
 menuBtn.addEventListener("click",function(){
   var open=mobileMenu.classList.toggle("open");
+  mobileMenu.hidden=!open;
   menuBtn.setAttribute("aria-expanded",String(open));
   menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
 });
@@ -1001,9 +1170,9 @@ function highlight(code){
 /* ---------------- hero editor ---------------- */
 var SNIPPETS={
   javascript:{
-    file:"rate-limiter.js — CodeForge IDE", status:"JavaScript · Node 22", cmd:"forge run rate-limiter.js",
+    file:"rate-limiter.js - CodeForge IDE", status:"JavaScript · Node 22", cmd:"forge run rate-limiter.js",
     code:[
-      "// Lesson 14 — Build a rate limiter",
+      "// Lesson 14: Build a rate limiter",
       "const hits = new Map();",
       "",
       "function rateLimit(limit, windowMs) {",
@@ -1028,9 +1197,9 @@ var SNIPPETS={
     ]
   },
   python:{
-    file:"pipeline.py — CodeForge IDE", status:"Python 3.13 · FastAPI", cmd:"forge run pipeline.py",
+    file:"pipeline.py - CodeForge IDE", status:"Python 3.13 · FastAPI", cmd:"forge run pipeline.py",
     code:[
-      "# Lesson 9 — Stream & clean events",
+      "# Lesson 9: Stream & clean events",
       "from collections import Counter",
       "",
       "def top_events(stream, n=3):",
@@ -1054,9 +1223,9 @@ var SNIPPETS={
     ]
   },
   react:{
-    file:"StreakCard.tsx — CodeForge IDE", status:"React 19 · TypeScript", cmd:"forge run StreakCard.tsx",
+    file:"StreakCard.tsx - CodeForge IDE", status:"React 19 · TypeScript", cmd:"forge run StreakCard.tsx",
     code:[
-      "// Lesson 21 — State that feels alive",
+      "// Lesson 21: State that feels alive",
       'import { useState } from "react";',
       "",
       "export function StreakCard() {",
@@ -1132,23 +1301,67 @@ $("#runBtn").addEventListener("click",function(){
       termBody.appendChild(d);
       if(i===snip.output.length-1){
         btn.disabled=false; $("#statusState").textContent="All tests passing";
-        toast("Test suite passed — nice work, developer.");
+        toast("Test suite passed, nice work, developer.");
       }
     },delay*(i+1)+ (reduced?0:220)));
   });
 });
 setLang("javascript");
 
-$("#miniIdeCode").innerHTML=highlight([
-  'import { hash, verify } from "./crypto";',
-  "",
-  "export async function login(email, password) {",
-  "  const user = await db.users.findByEmail(email);",
-  "  if (!user || !(await verify(password, user.hash)))",
-  '    throw new AuthError("Invalid credentials");',
-  "  return issueSession(user.id);",
-  "}"
-].join("\n"));
+var MINI_FILES={
+  auth:{label:"auth.ts",code:[
+    'import { hash, verify } from "./crypto";',
+    "",
+    "export async function login(email, password) {",
+    "  const user = await db.users.findByEmail(email);",
+    "  if (!user || !(await verify(password, user.hash)))",
+    '    throw new AuthError("Invalid credentials");',
+    "  return issueSession(user.id);",
+    "}"
+  ].join("\n")},
+  test:{label:"auth.test.ts",code:[
+    'import { login } from "./auth";',
+    "",
+    'test("rejects a wrong password", async () => {',
+    '  await expect(login("ada@example.com", "nope"))',
+    '    .rejects.toThrow("Invalid credentials");',
+    "});",
+    "",
+    'test("issues a session for valid credentials", async () => {',
+    '  const session = await login("ada@example.com", "correct horse");',
+    "  expect(session.userId).toBeDefined();",
+    "});"
+  ].join("\n")},
+  pkg:{label:"package.json",code:[
+    "{",
+    '  "name": "codeforge-project",',
+    '  "private": true,',
+    '  "type": "module",',
+    '  "scripts": {',
+    '    "dev": "node --watch src/index.js",',
+    '    "test": "vitest run"',
+    "  },",
+    '  "dependencies": {',
+    '    "@neondatabase/serverless": "^1.0.0"',
+    "  }",
+    "}"
+  ].join("\n")}
+};
+function setMiniFile(key){
+  var file=MINI_FILES[key];
+  if(!file)return;
+  $$("[data-mini-file]").forEach(function(b){
+    b.setAttribute("aria-selected",String(b.dataset.miniFile===key));
+  });
+  var panel=$("#miniIdeCode");
+  panel.innerHTML=highlight(file.code);
+  panel.setAttribute("aria-labelledby","mini-tab-"+key);
+  panel.setAttribute("aria-label","Code in "+file.label);
+}
+$$("[data-mini-file]").forEach(function(b){
+  b.addEventListener("click",function(){setMiniFile(b.dataset.miniFile)});
+});
+setMiniFile("auth");
 
 /* ---------------- scroll reveals + counters ---------------- */
 function animateCount(el){
@@ -1183,26 +1396,26 @@ if("IntersectionObserver" in window && !reduced){
 var CATS={frontend:"Frontend",backend:"Backend",fullstack:"Full-Stack",ai:"AI & Data"};
 var COURSES=[
  {id:"foundations",cat:"frontend",icon:"layout",accent:"#22D3EE",level:"Beginner",title:"HTML, CSS & the Modern Web",
-  desc:"Semantic markup, flexbox and grid, responsive design, and accessibility — the bedrock every senior engineer still relies on.",
+  desc:"Semantic markup, flexbox and grid, responsive design, and accessibility, the bedrock every senior engineer still relies on.",
   weeks:5,projects:8,lessons:64,stack:["HTML5","CSS Grid","Flexbox","A11y"],
   curriculum:[["How the browser renders a page","12 min","Trace a request from DNS to first paint, then rebuild the pipeline in miniature.","GET /index.html 200\n→ parse HTML → CSSOM → layout → paint"],
    ["Grid layouts without the guesswork","18 min","Design a dashboard shell that reflows from ultrawide to phone with three media queries.",".app { display:grid;\n  grid-template-columns: 240px 1fr; }"],
    ["Forms people can actually use","15 min","Labels, focus states, validation, and error messages that pass a screen-reader audit.",'<label for="email">Email</label>\n<input id="email" type="email" required>'],
    ["Capstone: a portfolio that loads in 0.4s","2 hrs","Ship a hand-built portfolio with a 100 Lighthouse score and a custom domain.","Lighthouse 100 · 100 · 100 · 100"]]},
  {id:"javascript",cat:"frontend",icon:"zap",accent:"#FBBF24",level:"Intermediate",title:"JavaScript: The Hard Parts",
-  desc:"Closures, the event loop, prototypes, and async patterns — understood deeply enough to debug anything the language throws at you.",
+  desc:"Closures, the event loop, prototypes, and async patterns, understood deeply enough to debug anything the language throws at you.",
   weeks:6,projects:10,lessons:82,stack:["ES2026","Async/Await","DOM","Vitest"],
   curriculum:[["Closures, finally clicked","16 min","Build a private-state counter and a memoizer from one idea: functions remember.","const memo = fn => { const c = new Map();\n  return x => c.get(x) ?? c.set(x, fn(x)).get(x) }"],
    ["The event loop, visualised","20 min","Predict the output of gnarly async code, then write your own task scheduler.","console.log(1);\nqueueMicrotask(() => console.log(2));"],
    ["Fetch, abort, retry","22 min","A resilient API client with timeouts, backoff, and cancellation.","await retry(() => fetch(url), { tries: 3 })"],
    ["Capstone: a real-time kanban board","3 hrs","Drag and drop, optimistic updates, and offline sync in vanilla JS.","board.move(card, 'done') // synced ✓"]]},
  {id:"react",cat:"frontend",icon:"layers",accent:"#6366F1",level:"Intermediate",title:"React & Modern UI Engineering",
-  desc:"Components, state architecture, data fetching, and design systems — the exact stack product teams hire for.",
+  desc:"Components, state architecture, data fetching, and design systems, the exact stack product teams hire for.",
   weeks:8,projects:12,lessons:118,stack:["React 19","TypeScript","Tailwind","TanStack"],
   curriculum:[["Thinking in components","14 min","Break a real product screen into a component tree with clean data flow.","<Dashboard><Sidebar/><Feed/></Dashboard>"],
    ["State: local, server, or URL?","24 min","Stop prop-drilling. Put every piece of state in the layer it belongs to.","const { data } = useQuery(['projects'])"],
    ["Design systems that scale","26 min","Tokens, variants, and accessible primitives your whole team can build on.","<Button variant='primary' size='lg'>"],
-   ["Capstone: a SaaS dashboard","4 hrs","Auth, billing screens, charts, and settings — deployed and portfolio-ready.","✓ deployed · app.yourname.dev"]]},
+   ["Capstone: a SaaS dashboard","4 hrs","Auth, billing screens, charts, and settings, deployed and portfolio-ready.","✓ deployed · app.yourname.dev"]]},
  {id:"node",cat:"backend",icon:"server",accent:"#34D399",level:"Advanced",title:"Node APIs & System Design",
   desc:"REST and queues to caching and rate limiting. Design backends that survive their first million requests.",
   weeks:10,projects:9,lessons:126,stack:["Node.js","PostgreSQL","Redis","Docker"],
@@ -1211,7 +1424,7 @@ var COURSES=[
    ["Queues, caches & rate limits","30 min","Move slow work off the request path and protect the database.","queue.add('send-receipt', { orderId })"],
    ["Capstone: a payments-grade API","5 hrs","Load-tested to 2,000 req/s with dashboards and alerts.","p99 84ms · 0 errors · 2,000 req/s"]]},
  {id:"fastapi",cat:"backend",icon:"db",accent:"#38BDF8",level:"Intermediate",title:"Python Backend with FastAPI",
-  desc:"Typed Python services with auth, background jobs, and tests — from first endpoint to production deploy.",
+  desc:"Typed Python services with auth, background jobs, and tests, from first endpoint to production deploy.",
   weeks:7,projects:8,lessons:94,stack:["Python","FastAPI","SQLAlchemy","Pytest"],
   curriculum:[["Typed endpoints in minutes","15 min","Pydantic models that validate requests and document themselves.",'@app.post("/users", status_code=201)'],
    ["Auth with JWT, done properly","24 min","Hashing, refresh tokens, and role-based access control.","Depends(require_role('admin'))"],
@@ -1225,7 +1438,7 @@ var COURSES=[
    ["Billing with Stripe","26 min","Subscriptions, webhooks, and the edge cases that bite.","checkout.session.completed ✓"],
    ["Capstone: launch week","6 hrs","CI/CD, monitoring, a landing page, and your first real users.","✓ live · 99.98% uptime"]]},
  {id:"saas",cat:"fullstack",icon:"git",accent:"#F472B6",level:"Intermediate",title:"Build & Ship a SaaS",
-  desc:"Validate an idea, build the smallest lovable version, and charge for it — engineering and product in one track.",
+  desc:"Validate an idea, build the smallest lovable version, and charge for it, engineering and product in one track.",
   weeks:9,projects:7,lessons:102,stack:["React","Supabase","Stripe","Vercel"],
   curriculum:[["The weekend MVP","18 min","Scope ruthlessly: one user, one job, one screen that matters.","mvp = auth + core_loop + checkout"],
    ["Realtime features","24 min","Presence, live updates, and collaborative editing basics.","channel.on('postgres_changes', sync)"],
@@ -1239,7 +1452,7 @@ var COURSES=[
    ["Agents with tools & guardrails","32 min","Tool calling, budgets, and human approval where it matters.","agent.run(tools=[search, calc], max_steps=6)"],
    ["Capstone: a support copilot","5 hrs","Evals in CI, cost dashboards, and a launch to real tickets.","eval pass rate 94% · $0.004 / ticket"]]},
  {id:"data",cat:"ai",icon:"chart",accent:"#A78BFA",level:"Intermediate",title:"Data Pipelines & ML Systems",
-  desc:"SQL, pipelines, and models in production — the engineering half of machine learning most courses skip.",
+  desc:"SQL, pipelines, and models in production, the engineering half of machine learning most courses skip.",
   weeks:10,projects:8,lessons:112,stack:["Python","SQL","dbt","Airflow"],
   curriculum:[["SQL beyond SELECT","20 min","Window functions, CTEs, and queries analysts will envy.","ROW_NUMBER() OVER (PARTITION BY user_id)"],
    ["Pipelines that heal themselves","28 min","Idempotent jobs, backfills, and data quality checks.","dbt test --select marts+ ✓"],
@@ -1257,9 +1470,10 @@ function courseCard(c,i){
     '<div class="stack">'+c.stack.map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>'+
     '<div class="card-meta"><span>'+icon("clock")+c.weeks+' weeks</span><span>'+icon("folder")+c.projects+' projects</span><span>'+icon("book")+c.lessons+' lessons</span></div>'+
     '<div class="card-foot"><span class="lessons">Certificate included</span>'+
-    '<button class="start-btn" type="button" data-course="'+c.id+'">Start Track '+icon("arrow")+'</button></div></article>';
+    '<button class="start-btn" type="button" data-course="'+c.id+'" aria-label="'+(myEnrollments[c.id]?"Continue":"Start")+" the "+esc(c.title)+' track">'+(myEnrollments[c.id]?"Continue Track \u2713 ":"Start Track ")+icon("arrow")+'</button></div></article>';
 }
 function renderCourses(filter){
+  currentFilter=filter;
   var list=COURSES.filter(function(c){return filter==="all"||c.cat===filter});
   courseGrid.innerHTML=list.map(courseCard).join("");
   $("#filterCount").textContent="Showing "+list.length+" of "+COURSES.length+" tracks";
@@ -1297,6 +1511,16 @@ $$(".modal-backdrop").forEach(function(bd){
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape")$$(".modal-backdrop.open").forEach(closeModal);
+  if(e.key==="Tab"){
+    var open=$$(".modal-backdrop.open")[0];
+    if(!open)return;
+    var focusable=$$('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])',open)
+      .filter(function(el){return el.offsetParent!==null||el===document.activeElement});
+    if(!focusable.length)return;
+    var first=focusable[0], last=focusable[focusable.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
 });
 
 /* ---------------- course modal ---------------- */
@@ -1314,59 +1538,161 @@ function openCourse(id){
       '<div class="stack" style="margin:18px 0 0">'+c.stack.map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>'+
     '</div>'+
     '<div class="course-modal-body">'+
-      '<div class="cm-label">Inside the track — select a lesson</div>'+
+      '<div class="cm-label">Inside the track: select a lesson</div>'+
+      '<p class="cm-status" id="cmStatus" aria-live="polite"></p>'+
       '<div id="lessonList">'+c.curriculum.map(function(l,i){
         return '<button class="lesson-row" type="button" data-lesson="'+i+'" aria-pressed="'+(i===0)+'">'+
           '<span class="lesson-num">'+String(i+1).padStart(2,"0")+'</span>'+
-          '<span><strong>'+esc(l[0])+'</strong><small>'+esc(l[1])+' · interactive</small></span>'+icon("play")+'</button>';
+          '<span><strong>'+esc(l[0])+'</strong><small data-lesson-meta="'+i+'">'+esc(l[1])+(myProgress[progressKey(c.id,"lesson-"+(i+1))]?" · Completed \u2713":" · interactive")+'</small></span>'+icon("play")+'</button>';
       }).join("")+'</div>'+
       '<div class="lesson-preview" id="lessonPreview"></div>'+
       '<div class="cm-actions">'+
-        '<button class="btn btn-primary" type="button" id="cmStart">Start lesson 1 free '+icon("arrow","sm")+'</button>'+
+        '<button class="btn btn-primary" type="button" id="cmStart">Enroll and start lesson 1 '+icon("arrow","sm")+'</button>'+
         '<button class="btn btn-ghost" type="button" id="cmRoadmap">See roadmap</button>'+
       '</div>'+
+      '<button class="btn btn-ghost full" type="button" id="cmCert" style="margin-top:12px">Claim certificate for this track</button>'+
+      '<p class="cm-status" id="cmCertMsg" aria-live="polite" style="margin-top:12px"></p>'+
     '</div>';
+  var selectedLesson=0;
+  function completedCount(){
+    return c.curriculum.filter(function(_,i){return myProgress[progressKey(c.id,"lesson-"+(i+1))]}).length;
+  }
+  function updateCourseUI(){
+    var status=$("#cmStatus");
+    if(status){
+      status.textContent=user
+        ? (myEnrollments[c.id]?"Enrolled. ":"Not enrolled yet. ")+completedCount()+" of "+c.curriculum.length+" preview lessons completed. Your progress is saved to your account."
+        : "You are browsing as a guest. Sign in when you want to enroll and save your progress.";
+    }
+    $$("[data-lesson-meta]",body).forEach(function(el){
+      var i=+el.dataset.lessonMeta;
+      el.textContent=c.curriculum[i][1]+(myProgress[progressKey(c.id,"lesson-"+(i+1))]? " \u00b7 Completed \u2713":" \u00b7 interactive");
+    });
+    var startBtn=$("#cmStart");
+    if(startBtn&&!startBtn.disabled){
+      startBtn.innerHTML=(myEnrollments[c.id]?"Continue in the playground ":"Enroll and start lesson 1 ")+icon("arrow","sm");
+    }
+  }
   function showLesson(i){
+    selectedLesson=i;
     var l=c.curriculum[i];
+    var lessonId="lesson-"+(i+1);
+    var done=!!myProgress[progressKey(c.id,lessonId)];
     $$("[data-lesson]",body).forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.lesson===i))});
-    $("#lessonPreview").innerHTML='<div class="who">Lesson '+(i+1)+' preview · '+esc(l[1])+'</div><p>'+esc(l[2])+'</p><pre>'+highlight(l[3])+'</pre>';
+    $("#lessonPreview").innerHTML='<div class="who">Lesson '+(i+1)+' preview \u00b7 '+esc(l[1])+'</div><p>'+esc(l[2])+'</p><pre>'+highlight(l[3])+'</pre>'+
+      '<button class="lesson-complete-btn" type="button" id="lessonCompleteBtn" aria-pressed="'+done+'">'+
+      (done?"Completed \u2713. Tap to undo":"Mark this lesson complete")+'</button>';
+    $("#lessonCompleteBtn").addEventListener("click",function(){
+      if(!user){
+        pendingCourse=c.id;
+        closeModal($("#courseModal"));
+        openAuth("create");
+        toast("Create a free account to save your progress. It takes 30 seconds.");
+        return;
+      }
+      var btn=this;
+      btn.disabled=true; btn.textContent="Saving...";
+      api("/api/progress",{method:"POST",body:{trackId:c.id,lessonId:lessonId,completed:!done}})
+        .then(function(data){
+          applyProgressData(data);
+          renderCourses(currentFilter);
+          updateCourseUI();
+          showLesson(selectedLesson);
+          toast(done?"Lesson marked as not complete.":"Lesson complete and saved. Nice work.");
+        })
+        .catch(function(err){
+          btn.disabled=false;
+          toast(apiErrorMessage(err));
+          showLesson(selectedLesson);
+        });
+    });
   }
   $$("[data-lesson]",body).forEach(function(b){
     b.addEventListener("click",function(){showLesson(+b.dataset.lesson)});
   });
   showLesson(0);
+  updateCourseUI();
   $("#cmStart").addEventListener("click",function(){
-    closeModal($("#courseModal"));
-    loadPreset(c.cat==="frontend"?"counter":c.cat==="ai"?"card":"glow");
-    $("#playground").scrollIntoView({behavior:reduced?"auto":"smooth"});
-    toast("Lesson 1 of "+c.title+" loaded in the playground.");
+    if(!user){
+      pendingCourse=c.id;
+      closeModal($("#courseModal"));
+      openAuth("create");
+      toast("Create a free account to enroll and save your progress.");
+      return;
+    }
+    var btn=this;
+    btn.disabled=true; btn.textContent="Enrolling...";
+    api("/api/enroll",{method:"POST",body:{trackId:c.id}})
+      .then(function(data){
+        myEnrollments={};
+        (data.enrollments||[]).forEach(function(t){myEnrollments[t]=true});
+        renderCourses(currentFilter);
+        toast(data.alreadyEnrolled?"Welcome back to "+c.title+".":"Enrolled in "+c.title+". Lesson 1 is ready in the playground.");
+        closeModal($("#courseModal"));
+        loadPreset(c.cat==="frontend"?"counter":c.cat==="ai"?"card":"glow");
+        $("#playground").scrollIntoView({behavior:reduced?"auto":"smooth"});
+      })
+      .catch(function(err){
+        btn.disabled=false;
+        updateCourseUI();
+        toast(apiErrorMessage(err));
+      });
+  });
+  $("#cmCert").addEventListener("click",function(){
+    var msg=$("#cmCertMsg");
+    if(!user){
+      pendingCourse=c.id;
+      closeModal($("#courseModal"));
+      openAuth("create");
+      toast("Sign in to claim a certificate for the lessons you complete.");
+      return;
+    }
+    var btn=this;
+    btn.disabled=true; btn.textContent="Checking your progress...";
+    if(msg){msg.className="cm-status";msg.textContent=""}
+    api("/api/certificates",{method:"POST",body:{trackId:c.id}})
+      .then(function(data){
+        var code=data.certificate.code;
+        var input=$("#certCode"); if(input)input.value=code;
+        if(msg)msg.textContent="Your certificate code is "+code+". Anyone can verify it in the Verified Certificates section above.";
+        toast(data.alreadyIssued?"You already have a certificate for this track: "+code:"Certificate issued: "+code);
+      })
+      .catch(function(err){
+        if(msg){msg.className="cm-status error";msg.textContent=apiErrorMessage(err)}
+        toast(apiErrorMessage(err));
+      })
+      .then(function(){
+        btn.disabled=false;
+        btn.textContent="Claim certificate for this track";
+      });
   });
   $("#cmRoadmap").addEventListener("click",function(){
     closeModal($("#courseModal"));
     $("#roadmaps").scrollIntoView({behavior:reduced?"auto":"smooth"});
   });
   openModal("#courseModal");
+  if(user)refreshUserData().then(function(){updateCourseUI();showLesson(selectedLesson)});
 }
 
 /* ---------------- roadmap ---------------- */
 var ROADMAP=[
- {name:"Foundations",sub:"HTML / CSS",icon:"layout",time:"5 weeks · 6 hrs/week",title:"Foundations — HTML, CSS & the browser",
+ {name:"Foundations",sub:"HTML / CSS",icon:"layout",time:"5 weeks · 6 hrs/week",title:"Foundations: HTML, CSS & the browser",
   desc:"Learn how the web actually works and build pages that look designed, not defaulted. You'll finish able to recreate any layout you can screenshot.",
   skills:["Semantic HTML & accessibility","Flexbox, grid & responsive design","CSS variables, animation & polish","Git, GitHub & deploying static sites"],
-  project:["A portfolio with a 100 Lighthouse score","Hand-built, responsive, and live on your own domain — your first proof of work."],preset:"card",filter:"frontend"},
- {name:"JavaScript & Logic",sub:"Programming core",icon:"zap",time:"6 weeks · 7 hrs/week",title:"JavaScript & Logic — think like an engineer",
+  project:["A portfolio with a 100 Lighthouse score","Hand-built, responsive, and live on your own domain, your first proof of work."],preset:"card",filter:"frontend"},
+ {name:"JavaScript & Logic",sub:"Programming core",icon:"zap",time:"6 weeks · 7 hrs/week",title:"JavaScript & Logic: think like an engineer",
   desc:"The language of the web, properly: data structures, async flow, and the debugging instincts that separate coders from copy-pasters.",
   skills:["Closures, scope & the event loop","Arrays, objects & algorithmic thinking","Fetch, APIs & error handling","Testing with Vitest from day one"],
-  project:["A real-time kanban board","Drag and drop, optimistic updates, and offline sync — no framework allowed."],preset:"counter",filter:"frontend"},
- {name:"React & UI",sub:"Modern frontend",icon:"layers",time:"8 weeks · 8 hrs/week",title:"React & UI — build product interfaces",
+  project:["A real-time kanban board","Drag and drop, optimistic updates, and offline sync, no framework allowed."],preset:"counter",filter:"frontend"},
+ {name:"React & UI",sub:"Modern frontend",icon:"layers",time:"8 weeks · 8 hrs/week",title:"React & UI: build product interfaces",
   desc:"Component architecture, TypeScript, and design systems. This is where your work starts looking like the products people pay for.",
   skills:["Components, hooks & state architecture","TypeScript for large codebases","Data fetching, caching & forms","Design systems & accessible primitives"],
-  project:["A SaaS dashboard","Auth screens, charts, billing, and settings — the centrepiece of your portfolio."],preset:"counter",filter:"frontend"},
- {name:"Backend & APIs",sub:"Servers & data",icon:"server",time:"10 weeks · 8 hrs/week",title:"Backend & APIs — the system behind the screen",
+  project:["A SaaS dashboard","Auth screens, charts, billing, and settings, the centrepiece of your portfolio."],preset:"counter",filter:"frontend"},
+ {name:"Backend & APIs",sub:"Servers & data",icon:"server",time:"10 weeks · 8 hrs/week",title:"Backend & APIs: the system behind the screen",
   desc:"Databases, auth, queues, and caching. You'll design services that stay fast and correct when real users arrive.",
   skills:["REST design, validation & auth","PostgreSQL, indexes & transactions","Redis caching & background queues","System design for interviews"],
   project:["A payments-grade API","Rate-limited, load-tested to 2,000 requests a second, with dashboards."],preset:"glow",filter:"backend"},
- {name:"Deploy & Scale",sub:"Production",icon:"rocket",time:"6 weeks · 6 hrs/week",title:"Deploy & Scale — ship it and keep it up",
+ {name:"Deploy & Scale",sub:"Production",icon:"rocket",time:"6 weeks · 6 hrs/week",title:"Deploy & Scale: ship it and keep it up",
   desc:"CI/CD, containers, monitoring, and the launch checklist. Graduate with a product that has users, uptime, and a story for interviews.",
   skills:["Docker, CI/CD & cloud deploys","Monitoring, alerts & incident basics","Performance budgets & caching layers","Portfolio, resume & interview prep"],
   project:["Launch week: your capstone, live","Real users, real analytics, and a verified certificate tied to the code."],preset:"glow",filter:"fullstack"}
@@ -1403,7 +1729,7 @@ function setMilestone(i){
   $("#rdStart").addEventListener("click",function(){
     loadPreset(m.preset);
     $("#playground").scrollIntoView({behavior:reduced?"auto":"smooth"});
-    toast("Starter project for "+m.name+" loaded — make it yours.");
+    toast("Starter project for "+m.name+" loaded, make it yours.");
   });
   $("#rdTrack").addEventListener("click",function(){setFilter(m.filter,true)});
 }
@@ -1414,9 +1740,9 @@ setMilestone(2);
 
 /* ---------------- bento: mentor / projects / rooms / verify ---------------- */
 var MENTOR=[
- "Your <code>while</code> loop never changes <code>i</code> when the item is skipped — the <code>continue</code> jumps past <code>i++</code>. Move the increment above the guard clause and run the tests again. Want a hint on restructuring it as a <code>for</code> loop?",
+ "Your <code>while</code> loop never changes <code>i</code> when the item is skipped, the <code>continue</code> jumps past <code>i++</code>. Move the increment above the guard clause and run the tests again. Want a hint on restructuring it as a <code>for</code> loop?",
  "A closure is a function that packs a bag: it keeps the variables from where it was <em>created</em>, even after that scope ends. That's how <code>useState</code>, memoizers, and your rate limiter's <code>hits</code> map all remember things. Try the 4-minute exercise below your lesson.",
- "Solid structure. Two upgrades before this ships: add an <code>Idempotency-Key</code> check on <code>POST /orders</code> so retries can't double-charge, and move the receipt email onto your queue — it's adding 380ms to every checkout."
+ "Solid structure. Two upgrades before this ships: add an <code>Idempotency-Key</code> check on <code>POST /orders</code> so retries can't double-charge, and move the receipt email onto your queue, it's adding 380ms to every checkout."
 ];
 function setMentor(i){
   $$("#mentorChips .chip-btn").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.q===i))});
@@ -1448,22 +1774,66 @@ var ROOMS=[
 $("#roomList").innerHTML=ROOMS.map(function(r){
   return '<div class="room-row"><span class="hash">#</span>'+
     '<div><strong>'+r[0]+'</strong><small><i></i>'+r[1]+'</small></div>'+
-    '<button class="join-btn" type="button" data-room="'+r[0]+'">Join</button></div>';
-}).join("");
+    '<button class="join-btn" type="button" data-room="'+r[0]+'" aria-pressed="false" aria-label="Join the #'+r[0]+' community room">Join</button></div>';
+}).join("");function joinRoom(room,btn){
+  var joining=!myRooms[room];
+  if(btn){btn.disabled=true;btn.textContent=joining?"Joining...":"Leaving..."}
+  return api("/api/community",{method:"POST",body:{room:room,join:joining}})
+    .then(function(data){
+      myRooms={};
+      (data.rooms||[]).forEach(function(r){myRooms[r]=true});
+      updateRoomUI();
+      toast(joining?"You are in #"+room+". Say hello and share what you are building.":"You left #"+room+".");
+    })
+    .catch(function(err){
+      updateRoomUI();
+      toast(apiErrorMessage(err));
+    })
+    .then(function(){if(btn)btn.disabled=false;updateRoomUI()});
+}
 $$(".join-btn").forEach(function(b){
   b.addEventListener("click",function(){
-    var joined=b.classList.toggle("joined");
-    b.textContent=joined?"Joined ✓":"Join";
-    toast(joined?"You're in #"+b.dataset.room+" — say hello and share what you're building.":"Left #"+b.dataset.room+".");
+    if(!user){
+      pendingRoom=b.dataset.room;
+      openAuth("create");
+      toast("Create a free account to join #"+b.dataset.room+".");
+      return;
+    }
+    joinRoom(b.dataset.room,b);
   });
 });
+updateRoomUI();
 $("#verifyBtn").addEventListener("click",function(){
-  if(this.classList.contains("done")){toast("Credential CF-2026-8F41A is valid and tied to 14 shipped projects.");return}
-  var b=this; b.textContent="Verifying…"; b.disabled=true;
-  setTimeout(function(){
-    b.disabled=false; b.classList.add("done"); b.textContent="✓ Verified";
-    toast("Credential verified — 14 projects, capstone reviewed.");
-  },reduced?0:700);
+  var input=$("#certCode"), result=$("#certResult"), btn=this;
+  var code=(input.value||"").trim().toUpperCase();
+  btn.classList.remove("done"); btn.textContent="Verify credential";
+  if(!code){
+    result.className="cert-result error";
+    result.textContent="Paste a certificate code first, for example CF-2026-XXXX-XXXX.";
+    input.focus();
+    return;
+  }
+  btn.disabled=true; btn.textContent="Verifying...";
+  result.className="cert-result"; result.textContent="Checking this code...";
+  api("/api/certificates/verify?code="+encodeURIComponent(code))
+    .then(function(data){
+      var track=COURSES.filter(function(c){return c.id===data.trackId})[0];
+      var when=data.issuedAt?new Date(data.issuedAt).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
+      btn.classList.add("done"); btn.textContent="\u2713 Verified";
+      result.className="cert-result ok";
+      result.textContent="Valid certificate. Issued to "+data.holderName+" for "+(track?track.title:data.trackId)+(when?" on "+when:"")+".";
+    })
+    .catch(function(err){
+      btn.textContent="Verify credential";
+      result.className="cert-result error";
+      result.textContent=(err&&err.status===404)
+        ? "That code was not found. Check for typos and try again."
+        : apiErrorMessage(err);
+    })
+    .then(function(){btn.disabled=false});
+});
+$("#certCode").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();$("#verifyBtn").click()}
 });
 
 /* ---------------- playground ---------------- */
@@ -1565,7 +1935,7 @@ card:{file:"dark-card.html",code:[
 '    <button id="save" aria-label="Save track">☆</button>',
 '  </div>',
 '  <h2>AI Engineering with LLMs</h2>',
-'  <p>Retrieval, agents, and evals — AI features',
+'  <p>Retrieval, agents, and evals, AI features',
 '     that are measured, reliable, and shippable.</p>',
 '  <div class="bar"><i id="fill"></i></div>',
 '  <div class="foot">',
@@ -1655,13 +2025,13 @@ $("#pgReset").addEventListener("click",function(){
   loadPreset(currentPreset); toast("Preset reset to the original code.");
 });
 $("#pgCopy").addEventListener("click",function(){
-  var done=function(){toast("Code copied — paste it anywhere and it runs.")};
+  var done=function(){toast("Code copied, paste it anywhere and it runs.")};
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(pgCode.value).then(done,function(){fallback()});
   }else fallback();
   function fallback(){
     pgCode.select();
-    try{document.execCommand("copy");done()}catch(e){toast("Code selected — press Ctrl+C to copy.")}
+    try{document.execCommand("copy");done()}catch(e){toast("Code selected, press Ctrl+C to copy.")}
   }
 });
 loadPreset("counter");
@@ -1693,17 +2063,19 @@ function renderPricing(animate){
       '<ul class="plan-feats">'+p.feats.map(function(f){
         return '<li class="'+(f[1]?"":"off")+'">'+icon(f[1]?"check":"x")+"<span>"+f[0]+"</span></li>";
       }).join("")+'</ul>'+
-      '<button class="btn '+p.style+'" type="button" data-plan="'+p.id+'">'+p.cta+'</button></article>';
+      '<button class="btn '+p.style+'" type="button" data-plan="'+p.id+'"'+(user&&user.plan===p.id?' disabled aria-disabled="true"':"")+'>'+(user&&user.plan===p.id?"Your current plan":p.cta)+'</button></article>';
   }).join("");
   $$("[data-plan]").forEach(function(b){
     b.addEventListener("click",function(){
-      if(b.dataset.plan==="free"){
-        $("#playground").scrollIntoView({behavior:reduced?"auto":"smooth"});
-        toast("Free plan, no card — your first lesson is in the playground.");
-      }else{
-        var p=PLANS.filter(function(x){return x.id===b.dataset.plan})[0];
-        openAuth("create",p.name+" · $"+(yearly?p.yearly:p.monthly)+(p.per||"/month")+" · billed "+(yearly?"yearly":"monthly"));
+      var planId=b.dataset.plan;
+      if(user&&user.plan===planId)return;
+      if(!user){
+        var p=PLANS.filter(function(x){return x.id===planId})[0];
+        pendingPlan=planId;
+        openAuth("create",p.name+" \u00b7 $"+(yearly?p.yearly:p.monthly)+(p.per||"/month")+" \u00b7 billed "+(yearly?"yearly":"monthly"));
+        return;
       }
+      choosePlan(planId,b);
     });
   });
 }
@@ -1719,8 +2091,7 @@ $("#optMonthly").addEventListener("click",function(){if(yearly)setBilling(false)
 $("#optYearly").addEventListener("click",function(){if(!yearly)setBilling(true)});
 renderPricing(false);
 
-/* ---------------- auth ---------------- */
-var user=null;
+/* ---------------- auth (real accounts via /api) ---------------- */
 function initials(name,email){
   var base=(name||"").trim();
   if(base)return base.split(/\s+/).slice(0,2).map(function(w){return w[0].toUpperCase()}).join("");
@@ -1731,7 +2102,7 @@ function renderAuth(mode,plan){
   if(user){
     body.innerHTML='<h3 id="authTitle">Your forge</h3><p class="modal-sub">Pick up right where you left off.</p>'+
       '<div class="account-row"><span class="avatar">'+esc(initials(user.name,user.email))+'</span>'+
-      '<div><strong>'+esc(user.name||"Developer")+'</strong><small>'+esc(user.email)+(user.plan?" · "+esc(user.plan):"")+'</small></div></div>'+
+      '<div><strong>'+esc(user.name||"Developer")+'</strong><small>'+esc(user.email)+" \u00b7 "+esc((user.plan||"free").charAt(0).toUpperCase()+(user.plan||"free").slice(1))+" plan"+'</small></div></div>'+
       '<button class="btn btn-primary full" type="button" id="acctContinue">Continue learning '+icon("arrow","sm")+'</button>'+
       '<button class="btn btn-ghost full" type="button" id="acctOut" style="margin-top:11px">Sign out</button>';
     $("#acctContinue").addEventListener("click",function(){
@@ -1739,46 +2110,90 @@ function renderAuth(mode,plan){
       $("#playground").scrollIntoView({behavior:reduced?"auto":"smooth"});
     });
     $("#acctOut").addEventListener("click",function(){
-      user=null; $("#signInBtn").textContent="Sign In";
-      closeModal($("#authModal")); toast("Signed out. Your streak will be waiting.");
+      var btn=this;
+      btn.disabled=true; btn.textContent="Signing out...";
+      api("/api/auth/logout",{method:"POST",body:{}})
+        .then(function(){toast("Signed out. Your saved progress will be waiting.")})
+        .catch(function(err){toast(apiErrorMessage(err))})
+        .then(function(){
+          user=null; myProgress={}; myEnrollments={}; myRooms={};
+          updateAuthUI(); updateRoomUI();
+          renderCourses(currentFilter); renderPricing(false);
+          closeModal($("#authModal"));
+        });
     });
     return;
   }
   var create=mode==="create";
   body.innerHTML=
     '<h3 id="authTitle">'+(create?"Create your free account":"Welcome back")+'</h3>'+
-    '<p class="modal-sub">'+(create?"Nine minutes from now you will have passing tests and a streak.":"Your streak, projects, and mentor are right where you left them.")+'</p>'+
+    '<p class="modal-sub">'+(create?"Free forever. Your progress, enrollments, and certificates will be saved to your account.":"Your saved progress and enrollments are right where you left them.")+'</p>'+
     '<div class="plan-chip'+(plan?" show":"")+'">'+icon("rocket","sm")+'<span>Selected plan: '+esc(plan||"")+'</span></div>'+
     '<div class="auth-tabs" role="tablist" aria-label="Sign in or create account">'+
       '<button type="button" role="tab" data-mode="signin" aria-selected="'+(!create)+'">Sign In</button>'+
       '<button type="button" role="tab" data-mode="create" aria-selected="'+create+'">Create Account</button></div>'+
     '<form id="authForm" novalidate>'+
-      (create?'<div class="field"><label for="authName">Name</label><input id="authName" type="text" placeholder="Ada Lovelace" autocomplete="name"></div>':"")+
-      '<div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@company.com" autocomplete="email"></div>'+
-      '<div class="field"><label for="authPass">Password</label><input id="authPass" type="password" placeholder="'+(create?"8+ characters":"Your password")+'" autocomplete="'+(create?"new-password":"current-password")+'"></div>'+
+      (create?'<div class="field"><label for="authName">Name</label><input id="authName" type="text" placeholder="Ada Lovelace" autocomplete="name" aria-describedby="authErr"></div>':"")+
+      '<div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@company.com" autocomplete="email" aria-describedby="authErr"></div>'+
+      '<div class="field"><label for="authPass">Password</label><input id="authPass" type="password" placeholder="'+(create?"At least 8 characters":"Your password")+'" autocomplete="'+(create?"new-password":"current-password")+'" aria-describedby="authErr"></div>'+
       '<p class="form-err" id="authErr" aria-live="polite"></p>'+
       '<button class="btn btn-primary full" type="submit">'+(create?"Create account & start coding":"Sign in")+' '+icon("arrow","sm")+'</button>'+
     '</form>'+
-    '<p class="auth-note">'+(create?"Free forever plan included · No credit card":"New to CodeForge? Create an account above — it takes 30 seconds.")+'</p>';
+    '<p class="auth-note">'+(create?"No credit card. Your password is stored only as a secure hash.":"New to CodeForge? Create an account above. It takes 30 seconds.")+'</p>';
   $$(".auth-tabs button",body).forEach(function(b){
     b.addEventListener("click",function(){renderAuth(b.dataset.mode,plan);var e=$("#authEmail");if(e)e.focus()});
   });
   $("#authForm").addEventListener("submit",function(e){
     e.preventDefault();
     var email=$("#authEmail"), pass=$("#authPass"), nameEl=$("#authName"), err=$("#authErr");
-    [email,pass].forEach(function(i){i.classList.remove("err")});
+    var submitBtn=$('#authForm button[type="submit"]');
+    [email,pass].concat(nameEl?[nameEl]:[]).forEach(function(i){i.classList.remove("err")});
+    err.textContent="";
+    if(create&&(!nameEl||!nameEl.value.trim())){
+      nameEl.classList.add("err"); err.textContent="Enter your name."; nameEl.focus(); return;
+    }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())){
       email.classList.add("err"); err.textContent="Enter a valid email address."; email.focus(); return;
     }
     if(pass.value.length<(create?8:1)){
       pass.classList.add("err"); err.textContent=create?"Password needs at least 8 characters.":"Enter your password."; pass.focus(); return;
     }
-    user={name:nameEl?nameEl.value.trim():"",email:email.value.trim(),plan:plan||""};
-    var label=user.name?user.name.split(/\s+/)[0]:user.email.split("@")[0];
-    $("#signInBtn").innerHTML='<span class="avatar">'+esc(initials(user.name,user.email))+"</span>"+esc(label);
-    closeModal($("#authModal"));
-    toast(create?"Welcome to the forge, "+label+" — lesson 1 is ready.":"Welcome back, "+label+". Streak intact.");
-    $("#playground").scrollIntoView({behavior:reduced?"auto":"smooth"});
+    submitBtn.disabled=true;
+    submitBtn.textContent=create?"Creating your account...":"Signing in...";
+    var payload=create
+      ? {name:nameEl.value.trim(),email:email.value.trim(),password:pass.value}
+      : {email:email.value.trim(),password:pass.value};
+    api(create?"/api/auth/signup":"/api/auth/login",{method:"POST",body:payload})
+      .then(function(data){
+        user=data.user;
+        apiState="ready";
+        updateAuthUI(); updateFooterStatus();
+        closeModal($("#authModal"));
+        var label=user.name?user.name.split(/\s+/)[0]:user.email.split("@")[0];
+        toast(create?"Welcome to the forge, "+label+". Your account is saved.":"Welcome back, "+label+".");
+        return refreshUserData().then(function(){
+          if(pendingPlan){
+            var planToSave=pendingPlan; pendingPlan="";
+            return choosePlan(planToSave,null);
+          }
+        }).then(function(){
+          if(pendingRoom){
+            var room=pendingRoom; pendingRoom="";
+            var roomBtn=$('.join-btn[data-room="'+room+'"]');
+            return joinRoom(room,roomBtn);
+          }
+        }).then(function(){
+          if(pendingCourse){
+            var courseId=pendingCourse; pendingCourse="";
+            openCourse(courseId);
+          }
+        });
+      })
+      .catch(function(apiErr){
+        err.textContent=apiErrorMessage(apiErr);
+        submitBtn.disabled=false;
+        submitBtn.innerHTML=(create?"Create account and start coding ":"Sign in ")+icon("arrow","sm");
+      });
   });
 }
 function openAuth(mode,plan){
@@ -1791,42 +2206,92 @@ $("#mmSignIn").addEventListener("click",function(){closeMenu();openAuth("signin"
 $("#footSignIn").addEventListener("click",function(){openAuth("signin")});
 $("#footCreate").addEventListener("click",function(){openAuth("create")});
 
-/* ---------------- newsletter ---------------- */
-$("#newsForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var input=$("#newsEmail"), msg=$("#newsMsg"), val=input.value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)){
-    input.classList.add("err"); msg.className="news-msg error";
-    msg.textContent="That email doesn't look right — try you@company.com.";
-    input.focus(); return;
-  }
-  $("#newsSlot").innerHTML=
-    '<div class="news-done">'+icon("check")+'<div><strong>You\'re on the list.</strong>'+
-    '<small>First issue of The Weekly Commit lands Tuesday at '+esc(val)+'.</small>'+
-    '<button type="button" id="newsAgain">Use a different email</button></div></div>';
-  toast("Subscribed to The Weekly Commit.");
-  $("#newsAgain").addEventListener("click",renderNewsForm);
-});
+/* ---------------- newsletter (real storage via /api) ---------------- */
+function bindNewsForm(){
+  var form=$("#newsForm");
+  if(!form)return;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var input=$("#newsEmail"), msg=$("#newsMsg"), val=input.value.trim();
+    var btn=form.querySelector('button[type="submit"]');
+    input.classList.remove("err");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)){
+      input.classList.add("err"); msg.className="news-msg error";
+      msg.textContent="That email does not look right. Try you@company.com.";
+      input.focus(); return;
+    }
+    btn.disabled=true; btn.textContent="Subscribing...";
+    msg.className="news-msg"; msg.textContent="Saving your email...";
+    api("/api/newsletter",{method:"POST",body:{email:val}})
+      .then(function(data){
+        $("#newsSlot").innerHTML=
+          '<div class="news-done">'+icon("check")+'<div><strong>'+
+          (data.alreadySubscribed?"You are already on the list.":"You are on the list.")+'</strong>'+
+          '<small>The Weekly Commit will be sent to '+esc(val)+'.</small>'+
+          '<button type="button" id="newsAgain">Use a different email</button></div></div>';
+        toast(data.alreadySubscribed?"That email is already subscribed.":"Subscribed to The Weekly Commit.");
+        $("#newsAgain").addEventListener("click",renderNewsForm);
+      })
+      .catch(function(err){
+        btn.disabled=false; btn.textContent="Subscribe";
+        msg.className="news-msg error";
+        msg.textContent=apiErrorMessage(err);
+      });
+  });
+}
 function renderNewsForm(){
   $("#newsSlot").innerHTML=
     '<form class="news-form" id="newsForm" novalidate>'+
-    '<input type="email" id="newsEmail" placeholder="you@company.com" aria-label="Email address for newsletter" autocomplete="email">'+
+    '<label class="sr-only" for="newsEmail">Email address for newsletter</label>'+
+    '<input type="email" id="newsEmail" placeholder="you@company.com" autocomplete="email" aria-describedby="newsMsg">'+
     '<button class="btn btn-primary btn-sm" type="submit" style="padding:12px 18px">Subscribe</button></form>'+
-    '<p class="news-msg" id="newsMsg" aria-live="polite">No spam. Unsubscribe in one click.</p>';
-  /* rebind by reloading handler through delegation below */
-  $("#newsForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var input=$("#newsEmail"), msg=$("#newsMsg"), val=input.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)){
-      input.classList.add("err"); msg.className="news-msg error";
-      msg.textContent="That email doesn't look right — try you@company.com."; input.focus(); return;
-    }
-    $("#newsSlot").innerHTML='<div class="news-done">'+icon("check")+'<div><strong>You\'re on the list.</strong><small>First issue lands Tuesday at '+esc(val)+'.</small><button type="button" id="newsAgain">Use a different email</button></div></div>';
-    toast("Subscribed to The Weekly Commit.");
-    $("#newsAgain").addEventListener("click",renderNewsForm);
-  });
+    '<p class="news-msg" id="newsMsg" aria-live="polite">One email a week. We only store your email to send it.</p>';
+  bindNewsForm();
   var i=$("#newsEmail"); if(i)i.focus();
 }
+bindNewsForm();
+
+/* ---------------- keyboard support for tab-like controls ---------------- */
+function arrowKeyNav(selector){
+  var items=$$(selector);
+  items.forEach(function(el,i){
+    el.addEventListener("keydown",function(e){
+      if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"&&e.key!=="Home"&&e.key!=="End")return;
+      e.preventDefault();
+      var next=e.key==="Home"?0:e.key==="End"?items.length-1:
+        (i+(e.key==="ArrowRight"?1:-1)+items.length)%items.length;
+      items[next].focus();
+      items[next].click();
+    });
+  });
+}
+arrowKeyNav(".editor-tab");
+arrowKeyNav("#milestones .milestone");
+arrowKeyNav("#courseFilters .filter-btn");
+arrowKeyNav("#pgPresets .preset-btn");
+
+/* Reliable in-page navigation for every anchor, including the
+   "Start Coding Free" CTAs, in both guest and signed-in states. */
+document.addEventListener("click",function(e){
+  var link=e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!link)return;
+  var hash=link.getAttribute("href");
+  if(!hash||hash.length<2)return;
+  var target=document.getElementById(hash.slice(1));
+  if(!target)return;
+  e.preventDefault();
+  $$(".modal-backdrop.open").forEach(closeModal);
+  document.body.style.overflow="";
+  if(mobileMenu.classList.contains("open"))closeMenu();
+  target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  try{history.replaceState(null,"",hash)}catch(err){}
+  if(!target.hasAttribute("tabindex"))target.setAttribute("tabindex","-1");
+  target.focus({preventScroll:true});
+});
+arrowKeyNav("[data-mini-file]");
+
+/* Restore the signed-in session (if any) and saved progress on load. */
+refreshSession();
 })();
 </script>
 </body>

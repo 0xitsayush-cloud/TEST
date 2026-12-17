@@ -1,0 +1,14 @@
+{
+  "name": "codeforge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CodeForge: interactive coding learning platform with a Vercel serverless API and Neon Postgres storage.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "check": "node --check lib/db.js && node --check lib/auth.js && node --check lib/http.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
