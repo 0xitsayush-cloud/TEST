@@ -55,7 +55,7 @@ Security notes: state parameter with an httpOnly cookie, PKCE (S256) for Google,
 - `index.html`: the whole frontend in one file (inline CSS and JavaScript, no build step).
 - `logo.svg`: the CodeForge logo mark, also used as favicon and social preview image.
 - `lib/curriculum.js`: single source of truth for tracks and all 36 lessons. The API imports it for certificate gating and progress validation. After editing lessons, run `node scripts/sync-curriculum.mjs` to refresh the copy embedded in `index.html`.
-- `api/`: Vercel serverless functions (plain JavaScript, ES modules).
+- `api/index.js`: the single Vercel serverless function for the whole API (plain JavaScript, ES modules). `vercel.json` rewrites every `/api/:path*` request to it with the original sub-path in a `__route` query parameter, and it dispatches to the handler implementations in `lib/handlers/`. One function keeps the deployment inside the Vercel Hobby plan limit of 12 Serverless Functions, while every external URL stays the same.
 - `lib/db.js`: Neon Postgres access through `@neondatabase/serverless`, with lazy table creation and migrations.
 - `lib/auth.js`: password hashing, sessions.
 - `lib/oauth.js` and `lib/oauth-handler.js`: Google and GitHub OAuth.
@@ -118,4 +118,4 @@ Syntax-check the server code with `npm run check`. After editing lessons in `lib
 
 ## Deployment
 
-Pushing to `main` deploys through Vercel. Vercel serves `index.html` and `logo.svg` as static files and each file under `api/` as a serverless function. No build command is needed.
+Pushing to `main` deploys through Vercel. Vercel serves `index.html` and `logo.svg` as static files and `api/index.js` as the single serverless function behind all `/api/*` routes (see the rewrite in `vercel.json`). No build command is needed.
