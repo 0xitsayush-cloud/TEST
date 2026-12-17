@@ -78,7 +78,7 @@ p{margin:0}
 .nav-links + .nav-actions{margin-left:0}
 .signin-btn{background:none;border:0;color:var(--text);font-size:14.5px;font-weight:700;padding:9px 14px;border-radius:9px;display:inline-flex;align-items:center;gap:8px}
 .signin-btn:hover{background:rgba(255,255,255,.06)}
-.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--cyan));font-family:var(--mono)}
+.avatar{width:28px;height:28px;flex:none;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--cyan));font-family:var(--mono)}
 .menu-btn{display:none;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);border-radius:10px;width:42px;height:42px;place-items:center}
 .mobile-menu{display:none;border-bottom:1px solid var(--border);background:rgba(12,12,19,.97);backdrop-filter:blur(18px);padding:14px 24px 22px}
 .mobile-menu.open{display:block}
@@ -110,7 +110,7 @@ button.pill-badge:hover{border-color:rgba(34,211,238,.6);background:rgba(99,102,
 .hero-ctas .btn{padding:15px 26px;font-size:15.5px;border-radius:13px}
 .hero-proof{display:flex;align-items:center;gap:14px;margin-top:36px;color:var(--muted);font-size:13.5px;font-weight:600}
 .avatars{display:flex}
-.avatars span{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;font-weight:700;color:#fff;margin-left:-8px}
+.avatars span{width:32px;height:32px;flex:none;aspect-ratio:1/1;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;font-weight:700;color:#fff;margin-left:-8px}
 .avatars span:first-child{margin-left:0}
 .hero-proof strong{color:var(--text)}
 .stars{display:inline-flex;gap:2px;color:var(--amber);vertical-align:-2px}
@@ -378,7 +378,7 @@ section.block{padding:104px 0}
 .testi .stars svg{width:16px;height:16px}
 .testi blockquote{margin:18px 0 24px;font-size:15.5px;line-height:1.7;color:#E2E2EE;flex:1}
 .testi-who{display:flex;align-items:center;gap:13px;padding-top:20px;border-top:1px solid var(--border)}
-.testi-who .avatar{width:44px;height:44px;font-size:13px}
+.testi-who .avatar{width:44px;height:44px;flex:none;aspect-ratio:1/1;font-size:13px}
 .testi-who strong{display:block;font-size:14.5px;line-height:1.3}
 .testi-who small{color:var(--faint);font-size:12.5px;font-weight:600}
 .testi-outcome{margin-left:auto;text-align:right}
@@ -448,9 +448,13 @@ footer h3{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-trans
 .plan-chip{display:none;align-items:center;gap:9px;border:1px solid rgba(129,140,248,.4);background:rgba(99,102,241,.11);color:#C7D2FE;font-size:13px;font-weight:700;border-radius:11px;padding:11px 15px;margin-bottom:20px}
 .plan-chip.show{display:flex}
 .account-row{display:flex;align-items:center;gap:15px;border:1px solid var(--border);background:rgba(255,255,255,.03);border-radius:15px;padding:18px;margin-bottom:20px}
-.account-row .avatar{width:50px;height:50px;font-size:16px}
-.account-row strong{display:block;font-size:16px}
-.account-row small{color:var(--faint);font-family:var(--mono);font-size:11.5px;word-break:break-all}
+.account-row .avatar{width:50px;height:50px;flex:none;aspect-ratio:1/1;font-size:16px}
+.account-meta{min-width:0;flex:1}
+.account-row strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.account-row small{color:var(--faint);font-family:var(--mono);font-size:11.5px}
+.account-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;line-height:1.55}
+.account-email{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.account-plan{white-space:nowrap;word-break:normal;overflow-wrap:normal}
 .course-modal-head{padding:34px 36px 26px;background:radial-gradient(ellipse 80% 160% at 15% -30%,color-mix(in srgb,var(--accent,var(--indigo)) 32%,transparent),transparent 65%),#15151F;border-bottom:1px solid var(--border)}
 .course-modal-head .card-top{margin-bottom:16px;padding-right:44px}
 .course-modal-head h3{font-size:26px;line-height:1.2}
@@ -602,12 +606,12 @@ body{background:
 .eyebrow{padding:6px 12px;border:1px solid rgba(34,211,238,.28);border-radius:999px;background:rgba(6,182,212,.07)}
 .founding-h{font-size:18px;margin-bottom:12px}
 .founding-p{color:var(--muted);font-size:14.5px;line-height:1.65}
-/* certificate input: never clip the placeholder */
-.cert-visual .c-id{flex-wrap:nowrap}
-.cert-code-input{flex:1 1 auto;min-width:0;width:100%;font-size:11.5px;letter-spacing:.01em}
-.cert-code-input::placeholder{font-size:11.5px}
-.verify-btn{flex:none;white-space:nowrap}
-@media (max-width:520px){.cert-visual .c-id{flex-wrap:wrap}.verify-btn{width:100%}}
+/* certificate input: a full code (CF-2026-F0F1-D5D0, 17 chars) always fits */
+.cert-visual .c-id{flex-wrap:nowrap;gap:8px}
+.cert-code-input{flex:1 1 19ch;min-width:min(19ch,100%);width:auto;font-size:10.5px;letter-spacing:0;padding-inline:9px}
+.cert-code-input::placeholder{font-size:10.5px;letter-spacing:0}
+.verify-btn{flex:none;white-space:nowrap;font-size:10.5px;padding-inline:10px}
+@media (max-width:520px){.cert-visual .c-id{flex-wrap:wrap}.cert-code-input{flex-basis:100%}.verify-btn{width:100%}}
 /* lesson content */
 .lesson-body{margin-top:6px}
 .lesson-body p{margin-top:12px;line-height:1.7}
@@ -947,7 +951,7 @@ body{background:
             <small>Earned by finishing every lesson in a track. Paste a code to check it against the database.</small>
             <div class="c-id">
               <label class="sr-only" for="certCode">Certificate code</label>
-              <input class="cert-code-input" id="certCode" type="text" placeholder="Enter certificate code, e.g. CF-2026-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-describedby="certResult">
+              <input class="cert-code-input" id="certCode" type="text" placeholder="CF-2026-XXXX-XXXX" aria-label="Certificate code, for example CF-2026-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-describedby="certResult">
               <button class="verify-btn" id="verifyBtn" type="button">Verify credential</button>
             </div>
             <p class="cert-result" id="certResult" aria-live="polite"></p>
@@ -1546,6 +1550,7 @@ setMiniFile("auth");
 
 /* ---------------- scroll reveals + real stats ---------------- */
 var siteStats=null;
+var FOUNDING_DEFAULT="Create a free account and your enrollments, completed lessons, community rooms, and certificates are stored in a real database, ready when you come back.";
 function renderStats(){
   var learners=$("#statLearners"), completed=$("#statCompleted"), certs=$("#statCerts"), note=$("#statsNote");
   if(!learners)return;
@@ -1563,10 +1568,12 @@ function renderStats(){
       : "Live counts from the CodeForge database. No invented numbers, ever.";
   }
   var founding=$("#foundingStats");
-  if(founding&&siteStats.learners>0){
-    founding.textContent="So far "+siteStats.learners+(siteStats.learners===1?" learner has":" learners have")+
-      " registered and "+siteStats.lessonsCompleted+(siteStats.lessonsCompleted===1?" lesson has":" lessons have")+
-      " been completed. Your progress is stored in a real database, ready when you come back.";
+  if(founding){
+    founding.textContent=siteStats.learners>0
+      ? "So far "+siteStats.learners+(siteStats.learners===1?" learner has":" learners have")+
+        " registered and "+siteStats.lessonsCompleted+(siteStats.lessonsCompleted===1?" lesson has":" lessons have")+
+        " been completed. Your progress is stored in a real database, ready when you come back."
+      : FOUNDING_DEFAULT;
   }
   updateRoomCounts();
 }
@@ -1574,6 +1581,8 @@ function loadStats(){
   return api("/api/stats").then(function(data){
     siteStats=data; renderStats();
   }).catch(function(){
+    var founding=$("#foundingStats");
+    if(founding)founding.textContent=FOUNDING_DEFAULT;
     var note=$("#statsNote");
     if(note)note.textContent="Live counts are unavailable right now. The lessons below still work.";
     ["#statLearners","#statCompleted","#statCerts"].forEach(function(id){
@@ -2676,7 +2685,7 @@ function renderAuth(mode,plan){
   if(user){
     body.innerHTML='<h3 id="authTitle">Your account</h3><p class="modal-sub">Pick up right where you left off.</p>'+
       '<div class="account-row"><span class="avatar">'+esc(initials(user.name,user.email))+'</span>'+
-      '<div><strong>'+esc(user.name||"Learner")+'</strong><small>'+esc(user.email)+" · "+esc((user.plan||"free").charAt(0).toUpperCase()+(user.plan||"free").slice(1))+" plan · free during launch"+'</small></div></div>'+
+      '<div class="account-meta"><strong>'+esc(user.name||"Learner")+'</strong><small class="account-line"><span class="account-email">'+esc(user.email)+'</span><span class="account-plan" aria-hidden="true">·</span><span class="account-plan">'+esc((user.plan||"free").charAt(0).toUpperCase()+(user.plan||"free").slice(1))+" plan · free during launch"+'</span></small></div></div>'+
       '<button class="btn btn-primary full" type="button" id="acctContinue">Continue learning '+icon("arrow","sm")+'</button>'+
       '<div class="account-actions">'+
       '<button class="btn btn-ghost full" type="button" id="acctOut">Sign out</button>'+
@@ -2712,8 +2721,9 @@ function renderAuth(mode,plan){
         .then(function(){
           user=null; myProgress={}; myEnrollments={}; myRooms={}; myCertificates={};
           updateAuthUI(); updateRoomUI();
-          renderCourses(currentFilter); renderPricing(false);
+          renderCourses(currentFilter); renderPricing(false); renderContinue();
           closeModal($("#authModal"));
+          loadStats();
         });
     });
     $("#pwForm").addEventListener("submit",function(e){
