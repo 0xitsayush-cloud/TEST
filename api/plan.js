@@ -30,8 +30,8 @@ export default async function handler(req, res) {
       user: publicUser(rows[0]),
       checkoutConnected: false,
       message: body.plan === 'free'
-        ? 'Free plan saved.'
-        : 'Plan selection saved. Payment checkout is not connected yet, so no payment was taken.',
+        ? 'Free plan saved. Everything is free during launch.'
+        : 'Interest saved. Everything is free during launch and no payment was taken. We will email you before any paid plan starts.',
     });
   } catch (err) {
     return serverError(res, err, 'POST /api/plan');

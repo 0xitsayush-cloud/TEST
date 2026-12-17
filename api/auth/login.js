@@ -26,7 +26,9 @@ export default async function handler(req, res) {
       FROM users WHERE email = ${email} LIMIT 1
     `;
     const user = rows[0];
-    const hashToCheck = user ? user.password_hash : await dummyHash();
+    // OAuth-only accounts have no password hash; check the dummy hash so
+    // timing and the error message stay identical for every failure.
+    const hashToCheck = (user && user.password_hash) || await dummyHash();
     const ok = await verifyPassword(password, hashToCheck);
     if (!user || !ok) {
       return sendError(res, 401, 'Invalid email or password.', 'invalid_credentials');

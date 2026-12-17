@@ -4,6 +4,7 @@ import {
   readBody, requireDb, sendJson, sendError, methodNotAllowed,
   TRACK_IDS, serverError,
 } from '../../lib/http.js';
+import { lessonIds } from '../../lib/curriculum.js';
 
 function newCertificateCode() {
   // e.g. CF-2026-9F3A-7C21, readable, unguessable enough for a public lookup.
@@ -20,7 +21,8 @@ function shape(row) {
 }
 
 // POST /api/certificates { trackId } -> { ok, certificate, alreadyIssued } (auth)
-// Issued only when the user actually has completed progress in that track.
+// Issued only when the user has completed EVERY lesson in that track,
+// checked against the shared curriculum in lib/curriculum.js.
 // Idempotent per user+track: re-asking returns the existing certificate.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
@@ -44,15 +46,17 @@ export default async function handler(req, res) {
     }
 
     const progressRows = await sql`
-      SELECT COUNT(*)::int AS completed FROM progress
+      SELECT lesson_id FROM progress
       WHERE user_id = ${user.id} AND track_id = ${body.trackId}
     `;
-    const completed = Number(progressRows[0]?.completed || 0);
-    if (completed < 1) {
+    const done = new Set(progressRows.map((r) => r.lesson_id));
+    const required = lessonIds(body.trackId);
+    const completed = required.filter((id) => done.has(id)).length;
+    if (completed < required.length) {
       return sendError(
         res, 403,
-        'Complete at least one lesson in this track before claiming its certificate.',
-        'no_progress',
+        `Complete all ${required.length} lessons in this track to claim its certificate. You have completed ${completed} of ${required.length}.`,
+        'track_incomplete',
       );
     }
 

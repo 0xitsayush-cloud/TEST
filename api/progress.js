@@ -3,6 +3,7 @@ import {
   readBody, requireDb, sendJson, sendError, methodNotAllowed,
   TRACK_IDS, serverError,
 } from '../lib/http.js';
+import { isLesson } from '../lib/curriculum.js';
 
 const LESSON_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/i;
 
@@ -45,8 +46,8 @@ export default async function handler(req, res) {
       if (!TRACK_IDS.has(trackId)) {
         return sendError(res, 400, 'Unknown track.', 'invalid_track');
       }
-      if (typeof lessonId !== 'string' || !LESSON_ID_RE.test(lessonId)) {
-        return sendError(res, 400, 'Invalid lesson id.', 'invalid_lesson');
+      if (typeof lessonId !== 'string' || !LESSON_ID_RE.test(lessonId) || !isLesson(trackId, lessonId)) {
+        return sendError(res, 400, 'That lesson does not exist in this track.', 'invalid_lesson');
       }
       if (typeof completed !== 'boolean') {
         return sendError(res, 400, 'completed must be true or false.', 'invalid_completed');

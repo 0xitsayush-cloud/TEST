@@ -1,12 +1,15 @@
 {
   "name": "codeforge",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "CodeForge: interactive coding learning platform with a Vercel serverless API and Neon Postgres storage.",
-  "engines": { "node": ">=18" },
+  "description": "CodeForge: real coding lessons with saved progress, Vercel serverless API, and Neon Postgres storage.",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "check": "node --check lib/db.js && node --check lib/auth.js && node --check lib/http.js"
+    "check": "for f in $(find api lib scripts -name '*.js' -o -name '*.mjs'); do node --check \"$f\" || exit 1; done; echo OK",
+    "sync-curriculum": "node scripts/sync-curriculum.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0"

@@ -16,7 +16,8 @@ export default async function handler(req, res) {
   const sql = await requireDb(res);
   if (!sql) return;
   try {
-    const rows = await sql`
+    const existing = await sql`SELECT email FROM newsletter WHERE email = ${email} LIMIT 1`;
+    const rows = existing.length ? [] : await sql`
       INSERT INTO newsletter (email) VALUES (${email})
       ON CONFLICT (email) DO NOTHING
       RETURNING email

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CodeForge logo">
+  <defs>
+    <linearGradient id="cf-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0A0A0F"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="url(#cf-g)" stroke-width="3"/>
+  <!-- code brackets -->
+  <path d="M23 21 13 32l10 11" fill="none" stroke="url(#cf-g)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 21l10 11-10 11" fill="none" stroke="url(#cf-g)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- forge flame at the centre -->
+  <path d="M32 17c1.8 3.4 5 5.4 5 9a5 5 0 1 1-10 0c0-1.8.8-3.2 1.8-4.6.5 1 1.2 1.7 2.2 2.1-.5-2.2 0-4.4 1-6.5z" fill="#FBBF24"/>
+  <!-- anvil base -->
+  <path d="M22 47h20l-3.2 3.6H25.2L22 47z" fill="url(#cf-g)"/>
+</svg>
