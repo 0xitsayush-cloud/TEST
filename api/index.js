@@ -37,7 +37,7 @@ const ROUTES = new Map([
   ['enroll', { handler: enroll, methods: ['POST'] }],
   ['community', { handler: community, methods: ['GET', 'POST'] }],
   ['plan', { handler: plan, methods: ['POST'] }],
-  ['certificates', { handler: certificates, methods: ['POST'] }],
+  ['certificates', { handler: certificates, methods: ['GET', 'POST'] }],
   ['certificates/verify', { handler: certificatesVerify, methods: ['GET'] }],
   ['auth/signup', { handler: authSignup, methods: ['POST'] }],
   ['auth/login', { handler: authLogin, methods: ['POST'] }],

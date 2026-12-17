@@ -101,6 +101,7 @@ Without a database, the site still loads and guests can learn. Saving endpoints 
 | `POST /api/enroll` | Yes | Enroll in `{ trackId }`. Idempotent. |
 | `GET /api/community` | Yes | List rooms the user has joined. |
 | `POST /api/community` | Yes | Join or leave with `{ room, join }`. |
+| `GET /api/certificates` | Yes | List your claimed certificates so the UI can show claimed state. |
 | `POST /api/certificates` | Yes | Issue a certificate for `{ trackId }` only when all lessons in the track are complete. |
 | `GET /api/certificates/verify?code=...` | No | Public verification: validity, holder name, track, issue date. |
 | `POST /api/plan` | Yes | Record plan interest `{ plan }`. Everything is free during launch, no payment is taken. |
